@@ -1,0 +1,19 @@
+# Supported Refactorings / Inverse Refactoring
+
+## Rename Method / Rename Method
+
+## Move Method / Move Method
+
+## Move And Rename Method / Move And Rename Method
+
+## Rename Class / Rename Class
+
+## Move Class / Move Class
+
+## Move And Rename Class / Move And Rename Class
+
+## Inline Method / Extract Method
+
+## Extract Method / Inline Method
+
+## Rename Field (Work In Progress) / Rename Field
