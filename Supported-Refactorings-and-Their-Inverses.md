@@ -16,4 +16,8 @@
 
 ## Extract Method / Inline Method
 
-## Rename Field (Work In Progress) / Rename Field
+## Rename Field / Rename Field
+
+## Move Field / Move Field
+
+## Move And Rename Field / Move And Rename Field
