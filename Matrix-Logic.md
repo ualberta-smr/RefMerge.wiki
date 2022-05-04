@@ -170,12 +170,40 @@
 
 * If the destination method on one branch is the source method on the other, then there is a dependence relationship. (For m1 inlined to m2 & m3 inlined to m4, if sameMethod(m2,m3), then we need to replay m1 inlined to m2 before m3 inlined to m4).
 
-# Rename Field/Rename Field
+# Move + Rename Field/Move + Rename Field
 
-# Rename Field/Rename + Move Method
+## Conflict Logic
+
+**Naming Conflict:**
+
+* If the name of the fields are the same in the same class and after being refactored, the field names are different or in different classes, a naming conflict occurred (c1.f1 -> c1.f2 & c1.f1 -> c1.f3 OR c1.f1 -> c2.f1 & c1.f1 -> c1.f2).
+
+* If two different fields are refactored to the same name in the same class, a naming conflict occurred (c1.f1 -> c2.f2 & c3.f3 -> c2.f2).
+
+**Accidental Shadowing Conflict:** 
+
+* If two fields in two different classes that have an inheritance relationship are refactored to the same name, it is possible that accidental shadowing has happened (c1.f1 -> c1.f2 & c2.f3 -> c2.f2 Where isSubSuperClass(c1,c2)).
+
+## Dependence Logic
+
+* If the refactorings are exclusively move and rename field and they are the same original field, then they can be combined (c1.f1 -> c1.f2 & c1.f1 -> c2.f1, then c1.f1 -> c2.f2).
+
+## Simplification
+
+* If the refactored field of the second refactoring is the same as the original field of the first refactoring, then this is transitive and can be combined. (c1.f1 -> c2.f2 & c2.f2 -> c3.f3, then c1.f1 -> c3.f3).
+
+**Transitivity:**
 
 # Rename Field/Rename + Move Class
 
-# Rename Field/Extract Method
+## Simplification
 
-# Rename Field/Inline Method
+**Combination:**
+
+* If the original class of the field refactoring is the same as the original class of the class refactoring, we need to update the field refactoring (For c1.f1 -> c1.f2 and c1 -> c2, then c1.f1 -> c2.f2).
+
+* If the original class of the field refactoring is the same as the destination class of the class refactoring, then we need to update the field refactoring (c2.f1 -> c3.f2 and c1 -> c2, then c1 -> c3).
+
+
+
+* Additionally, if the original class of the method refactoring is the same as the destination class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
