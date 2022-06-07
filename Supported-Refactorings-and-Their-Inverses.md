@@ -21,3 +21,7 @@
 ## Move Field / Move Field
 
 ## Move And Rename Field / Move And Rename Field
+
+## Pull Up Method / Push Down Method
+
+## Push Down Method / Pull Up Method
