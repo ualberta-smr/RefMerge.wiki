@@ -1,31 +1,31 @@
 # Supported Refactorings / Inverse Refactoring
 
-## Rename Method / Rename Method
+1. Rename Method / Rename Method
 
-## Move Method / Move Method
+2. Move Method / Move Method
 
-## Move And Rename Method / Move And Rename Method
+3. Move And Rename Method / Move And Rename Method
 
-## Rename Class / Rename Class
+4. Rename Class / Rename Class
 
-## Move Class / Move Class
+5. Move Class / Move Class
 
-## Move And Rename Class / Move And Rename Class
+6. Move And Rename Class / Move And Rename Class
 
-## Inline Method / Extract Method
+7. Inline Method / Extract Method
 
-## Extract Method / Inline Method
+8. Extract Method / Inline Method
 
-## Rename Field / Rename Field
+9. Rename Field / Rename Field
 
-## Move Field / Move Field
+10. Move Field / Move Field
 
-## Move And Rename Field / Move And Rename Field
+11. Move And Rename Field / Move And Rename Field
 
-## Pull Up Method / Push Down Method
+12. Pull Up Method / Push Down Method
 
-## Push Down Method / Pull Up Method
+13. Push Down Method / Pull Up Method
 
-## Pull Up Field / Push Down Field
+14. Pull Up Field / Push Down Field
 
-## Push Down Field / Pull Up Field
+15. Push Down Field / Pull Up Field
