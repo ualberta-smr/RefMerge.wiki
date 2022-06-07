@@ -25,3 +25,7 @@
 ## Pull Up Method / Push Down Method
 
 ## Push Down Method / Pull Up Method
+
+## Pull Up Field / Push Down Field
+
+## Push Down Field / Pull Up Field
