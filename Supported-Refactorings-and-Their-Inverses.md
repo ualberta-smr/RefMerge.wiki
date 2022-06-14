@@ -31,3 +31,5 @@
 15. Push Down Field / Pull Up Field
 
 16. Rename Package / Rename Package
+
+17. Rename Parameter / Rename Parameter
