@@ -194,7 +194,7 @@
 
 **Transitivity:**
 
-# Rename Field/Rename + Move Class
+# Rename + Move Field/Rename + Move Class
 
 ## Simplification
 
@@ -204,6 +204,61 @@
 
 * If the original class of the field refactoring is the same as the destination class of the class refactoring, then we need to update the field refactoring (c2.f1 -> c3.f2 and c1 -> c2, then c1 -> c3).
 
-
-
 * Additionally, if the original class of the method refactoring is the same as the destination class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
+
+# Pull Up Method / Move + Rename Method
+
+# Pull Up Method / Extract Method
+
+# Pull Up Method / Inline Method
+
+# Pull Up Method / Move + Rename Class
+
+# Push Down Method / Move + Rename Method
+
+# Push Down Method / Extract Method
+
+# Push Down Method / Inline Method
+
+# Push Down Method / Move + Rename Class
+
+# Push Down Method / Pull Up Method
+
+# Pull Up Field / Move + Rename Field
+
+# Pull Up Field / Move + Rename Class
+
+# Push Down Field / Move + Rename Field
+
+# Push Down Field / Move + Rename Class
+
+# Push Down Field / Pull Up Field
+
+# Rename Package / Move + Rename Method
+
+# Rename Package / Extract Method
+
+# Rename Package / Inline Method
+
+# Rename Package / Push Down Method
+
+# Rename Package / Pull Up Method
+
+# Rename Package / Move + Rename Class
+
+# Rename Package / Move + Rename Field
+
+# Rename Package / Pull Up Field
+
+# Rename Package / Push Down Field
+
+# Rename Parameter / Move + Rename Method
+
+# Rename Parameter / Inline Method
+
+# Rename Parameter / Extract Method
+
+# Rename Parameter / Pull Up Method
+
+# Rename Parameter / Push Down Method
+
