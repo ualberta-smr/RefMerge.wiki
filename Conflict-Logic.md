@@ -1,4 +1,3 @@
-# Conflict Logic
 
 ## Move + Rename Method/Move + Rename Method
 
