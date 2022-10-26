@@ -15,10 +15,15 @@
 
 * If the methods originally do not override but override after the refactorings, this can be an accidental override. 
 
+**Dependence**
+
+* There can be dependence if one refactoring type is rename method specifically, while the other is move method. In this case, if the original method signatures are the same and in the same class, then there is dependence (C1.m1 -> C2.m2 & C3.m3 -> C4.m4 & equalSignature(C1.m1, C3.m3)).
 
 ## Move + Rename Class/Move + Rename Method
 
-* N/A
+**Dependence**
+
+* If the original class of the method refactoring is the same as the original class of the class refactoring, this is a case of ordering dependence.  (For m1->m2 & c1->c2, if sameClass(classOf(m1),c1) then classOf(m2) = c2).
 
 ## Move + Rename Class/Move + Rename Class
 
@@ -27,6 +32,10 @@
 * If the original classes are the same and the new classes differ, either by name or location, then two conflicting refactorings were performed to the class that result in a naming conflict. (For c1->c2 and c3->c4, if sameClass(c1,c3) & !sameClass(c2,c4), then conflict).
 
 * If the original classes differ but are the same class after the refactorings, then there is a naming conflict. (For c1->c2 and c3->c4, if !sameClass(c1,c3) & sameClass(c2,c4), then conflict).
+
+**Dependence**
+
+* If the original class is the same (has the same name and package) and one class refactoring is a rename class and the other is a move class, then there is dependence. 
 
 ## Extract Method/Move+Rename Method
 
@@ -42,9 +51,17 @@
 
 * If the refactored method and extracted method are in classes that inherit each other and the method signatures are the same, then htere is accidental overriding.
 
+**Dependence**
+
+* If the original method has the same signature as the source method and they exist in the same class, then there is ordering dependence. 
+
 ## Extract Method/Move + Rename Class
 
-* N/A
+**Dependence**
+
+* If the class of the source method is the same as the original class in the class refactoring, then there is ordering dependence. (For s->e and c1->c2, if sameClass(classOf(s),c1), then classOf(e) = c2).
+
+* If the class of the extracted method is the same as the original class in the class refactoring, then there is ordering dependence. (For s->e and c1->c2, if sameClass(classOf(e),c1), then classOf(e) = c2).
 
 ## Extract Method/Extract Method
 
@@ -72,9 +89,15 @@
 
 * If the original methods are the same, then this has to be a conflict because the same method is being deleted on one branch while being moved or renamed on the other branch. (For m1 inlined to m2 & m3 -> m4, if sameMethod(m1,m3), then conflict).
 
+**Dependence**
+
+* If the destination method of the inline method refactoring is moved or renamed by the other branch, then this is a dependence relationship. (For m1 inlined to m2 & m3 -> m4, if sameMethod(m2,m3), then m1 inlined to m3 & m3 -> m4).
+
 ## Inline Method/Move + Rename Class
 
-* N/A
+**Dependence**
+
+* If the destination method of the inline method refactoring's class is renamed, moved, or both, then there is a dependence relationship. (For m1 inlined to m2 & c1 -> c2, if sameClass(classOf(m2),c1), then m1 in c1 inlined to m2 in c2).
 
 ## Inline Method/Extract Method
 
@@ -82,7 +105,9 @@
 
 ## Inline Method/Inline Method
 
-* N/A
+**Dependence**
+
+* If the destination method on one branch is the source method on the other, then there is a dependence relationship. (For m1 inlined to m2 & m3 inlined to m4, if sameMethod(m2,m3), then we need to replay m1 inlined to m2 before m3 inlined to m4).
 
 ## Move + Rename Field/Move + Rename Field
 
@@ -95,6 +120,10 @@
 **Accidental Shadowing Conflict:** 
 
 * If two fields in two different classes that have an inheritance relationship are refactored to the same name, it is possible that accidental shadowing has happened (c1.f1 -> c1.f2 & c2.f3 -> c2.f2 Where isSubSuperClass(c1,c2)).
+
+**Dependence**
+
+* If the refactorings are exclusively move field and rename field and they are the same original field, then they can be combined (c1.f1 -> c1.f2 & c1.f1 -> c2.f1, then c1.f1 -> c2.f2).
 
 # Rename + Move Field/Rename + Move Class
 
