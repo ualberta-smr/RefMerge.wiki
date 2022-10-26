@@ -1,4 +1,6 @@
-# Supported Refactorings / Inverse Refactoring
+# Supported Refactorings
+
+## Supported Refactorings / Inverse Refactoring
 
 1. Rename Method / Rename Method
 
@@ -33,3 +35,16 @@
 16. Rename Package / Rename Package
 
 17. Rename Parameter / Rename Parameter
+
+## Supported Simplification Logic for Better Method Level Completeness
+
+18. Reorder Parameters
+
+19. Change Parameter Type
+
+20. Add Parameter
+
+21. Remove Parameter
+
+
+
