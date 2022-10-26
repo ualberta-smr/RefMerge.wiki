@@ -248,6 +248,25 @@
 
 # Pull Up Field / Move + Rename Field
 
+## Conflict Logic
+
+**Naming Conflict**
+
+* If the original field involved in the pull up field refactoring is moved to a separate location or renamed (C1.f1 pulled up to C2.f1 & C1.f1 -> C3.f3).
+
+* If a pull up field refactoring results in the same field signature as a move + rename field refactoring (C1.f1 pulled up to C2.f1 & C3.f2 -> C2.f1).
+
+**Accidental Shadow Conflict**
+
+* If a pull up field refactoring and move + rename field refactoring result in classes that have an inheritance relationship and a shadow relationship that originally wasn't there (C1.f1 pulled up to C2.f1 & C3.f2 -> C4.f3 & isSuperClass(C2,C4)).
+
+
+## Simplification Logic
+
+* If the pull up field refactoring happens before the rename + move field refactoring, update the pulled up field so it can be found in future checks and update the rename + move field refactoring's original signature so it can be found in conflict checks (C1.f1 pulled up to C2.f1 and C2.f1 -> C3.f2, then C1.f1 pulled up to C3.f2 and C1.f1 -> C3.f2).
+
+* If the rename + move field refactoring happens before the pull up field refactoring, update the rename + move field refactoring's refactored field to the pulled up field's signature so it can be found in future checks and update the pull up field's original field location so it can be found in conflict checks (C1.f1 -> C2.f2 & C2.f2 pulled up to C3.f2, then C1.f1 -> C3.f2 and C1.f1 -> C1.f1 -> C3.f2). 
+
 # Pull Up Field / Move + Rename Class
 
 # Push Down Field / Move + Rename Field
