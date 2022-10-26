@@ -256,25 +256,79 @@
 
 # Push Down Field / Pull Up Field
 
+# Rename Package / Rename Package
+
+## Conflict Logic
+
+**Naming Conflict**
+
+* If the rename package refactorings rename the original package to two different names (p1 -> p2 & p1 -> p3).
+
+* If the rename package refactorings rename two packages to the same name (p1 -> p3 & p2 -> p3).
+
+## Simplification Logic
+
+* If the same package is renamed, then renamed again (p1 -> p2 & p2 -> p3, then p1 -> p3).
+
+**Transitivity**
+
 # Rename Package / Move + Rename Method
+
+## Simplification Logic
+
+**Combination**
 
 # Rename Package / Extract Method
 
+## Simplification Logic
+
+**Combination**
+
 # Rename Package / Inline Method
+
+## Simplification Logic
+
+**Combination**
 
 # Rename Package / Push Down Method
 
+## Simplification Logic
+
+**Combination**
+
 # Rename Package / Pull Up Method
+
+## Simplification Logic
+
+**Combination**
 
 # Rename Package / Move + Rename Class
 
+## Simplification Logic
+
+**Combination**
+
 # Rename Package / Move + Rename Field
+
+## Simplification Logic
+
+**Combination**
 
 # Rename Package / Pull Up Field
 
+## Simplification Logic
+
+**Combination**
+
 # Rename Package / Push Down Field
 
+## Simplification Logic
+
+**Combination**
+
 # Rename Parameter / Move + Rename Method
+
+
 
 # Rename Parameter / Inline Method
 
