@@ -1,348 +1,196 @@
-# Simplification Logic
-
 ## Move + Rename Method/Move + Rename Method
 
+**Transitivity**
 
-
- 
-
+* If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
 
 ## Move + Rename Class/Move + Rename Method
 
 
+**Combination**
 
+* If the original class of the method refactoring is the same as the original class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c1) then classOf(m2) = c2). 
 
+* Additionally, if the original class of the method refactoring is the same as the destination class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
 
 ## Move + Rename Class/Move + Rename Class
 
+**Transitivity**
 
-
-
+* If the refactored class is the same as the original class of the other class refactoring, then these are transitive refactoring operations. (For c1->c2 and c3->c4, if equals(c2,c3), then c1->c4).
 
 ## Extract Method/Move+Rename Method
 
+**Combination**
 
+* If the extract method refactoring's source method is the same as the destination method for the method refactoring, they can be combined. (For m1->m2 and s->e, if equalSignatures(m2,s) and sameClass(m2,s), then m1->m2 and m1->e.
 
+**Transitivity** 
 
+* If the extracted method has the same signature as the refactored method, then this is transitive. (For m1->m2 and s->e, if equalSignature(m1,e) & sameClass(m1,e), then s->m2).
 
 ## Extract Method/Move + Rename Class
 
 
+**Combination**
 
+* If the extract method happens after the rename class, update the source method's class to the original class name. (For s->e and c1->c2, if sameClass(classOf(s),c2), then classOf(s) = c1).
 
-
+* If the extract method happens before the rename class, update the extracted method's class to the renamed class name. (For s->e and c1->c2, if sameClass(classOf(e),c1), then classOf(e) = c2).
 
 ## Extract Method/Extract Method
 
-
-
-
-
+* N/A
 
 ## Inline Method/Move + Rename Method
 
+**Combination** 
 
-
-
+* If the destination method of the inline method refactoring is renamed, moved, or both, then update the destination method and keep the rename method refactoring. Keep the rename method refactoring because the destination method already exists, it's not a new element that's being created such as in extract method. (For m1 -> m2 & m3 inlined to m4, if sameMethod(m1,m4), then m1 -> m2 & m3 inlined to m2).
 
 ## Inline Method/Move + Rename Class
 
+**Combination**
 
+* If the method is inlined after the class has been refactored, update the original method's class to the original class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m1), c2), then classOf(m1) = c1).
 
-
+* If the method is inlined before the class has been refactored, update the destination method's class to the destination class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m2), c1), then classOf(m2) = c2).
 
 ## Inline Method/Extract Method
 
-
-
-
+* N/A
 
 ## Inline Method/Inline Method
 
-
-
-
-
+* N/A
 
 ## Move + Rename Field/Move + Rename Field
 
 
+* If the refactored field of the second refactoring is the same as the original field of the first refactoring, then this is transitive and can be combined. (c1.f1 -> c2.f2 & c2.f2 -> c3.f3, then c1.f1 -> c3.f3).
 
+**Transitivity:**
 
+## Rename + Move Field/Rename + Move Class
 
+**Combination:**
 
-# Rename + Move Field/Rename + Move Class
+* If the original class of the field refactoring is the same as the original class of the class refactoring, we need to update the field refactoring (For c1.f1 -> c1.f2 and c1 -> c2, then c1.f1 -> c2.f2).
 
+* If the original class of the field refactoring is the same as the destination class of the class refactoring, then we need to update the field refactoring (c2.f1 -> c3.f2 and c1 -> c2, then c1 -> c3).
 
-
-
-
+* Additionally, if the original class of the method refactoring is the same as the destination class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
 
 ## Pull Up Method / Move + Rename Method
 
+* If the pull up method refactoring happens before the rename + move method refactoring, update the pulled up method so it can be found in future checks and update the rename + move method refactoring's original signature so it can be found in conflict checks (C1.m1 pulled up to C2.m1 and C2.m1 -> C3.m2, then C1.m1 pulled up to C3.m2 and C1.m1 -> C3.m2).
 
-
-
-
-
+* If the rename + move method refactoring happens before the pull up method refactoring, update the rename + move method refactoring's refactored method to the pulled up method's signature so it can be found in future checks and update the pull up method's original method location so it can be found in conflict checks (C1.m1 -> C2.m2 & C2.m2 pulled up to C3.m2, then C1.m1 -> C3.m2 and C1.m1 -> C1.m1 -> C3.m2). 
 
 ## Pull Up Method / Extract Method
 
-
-
-
-
-
-
-
 ## Pull Up Method / Inline Method
-
-
-
-
-
-
 
 ## Pull Up Method / Move + Rename Class
 
-
-
-
-
-
-
 ## Push Down Method / Move + Rename Method
-
-
-
-
-
 
 ## Push Down Method / Extract Method
 
-
-
-
-
-
-
-
 ## Push Down Method / Inline Method
-
-
-
-
-
-
-
 
 ## Push Down Method / Move + Rename Class
 
-
-
-
-
-
-
 ## Push Down Method / Pull Up Method
-
-
-
-
-
-
 
 ## Pull Up Field / Move + Rename Field
 
+**Combination**
 
+* If the pull up field refactoring happens before the rename + move field refactoring, update the pulled up field so it can be found in future checks and update the rename + move field refactoring's original signature so it can be found in conflict checks (C1.f1 pulled up to C2.f1 and C2.f1 -> C3.f2, then C1.f1 pulled up to C3.f2 and C1.f1 -> C3.f2).
 
-
-
+* If the rename + move field refactoring happens before the pull up field refactoring, update the rename + move field refactoring's refactored field to the pulled up field's signature so it can be found in future checks and update the pull up field's original field location so it can be found in conflict checks (C1.f1 -> C2.f2 & C2.f2 pulled up to C3.f2, then C1.f1 -> C3.f2 and C1.f1 -> C1.f1 -> C3.f2). 
 
 ## Pull Up Field / Move + Rename Class
 
-
-
-
-
-
 ## Push Down Field / Move + Rename Field
-
-
-
-
-
 
 ## Push Down Field / Move + Rename Class
 
-
-
-
-
 ## Push Down Field / Pull Up Field
-
-
-
-
-
-
-
 
 ## Rename Package / Rename Package
 
+## Conflict Logic
 
+**Transitivity**
 
-
-
+* If the same package is renamed, then renamed again (p1 -> p2 & p2 -> p3, then p1 -> p3).
 
 ## Rename Package / Move + Rename Method
 
-
-
-
-
+**Combination**
 
 ## Rename Package / Extract Method
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Inline Method
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Push Down Method
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Pull Up Method
 
-
-
-
-
+**Combination**
 
 ## Rename Package / Move + Rename Class
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Move + Rename Field
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Pull Up Field
 
 
-
-
-
+**Combination**
 
 ## Rename Package / Push Down Field
 
 
-
-
-
+**Combination**
 
 ## Rename Parameter / Move + Rename Method
 
 
 
-
-
-
 ## Rename Parameter / Inline Method
-
-
-
-
-
 
 ## Rename Parameter / Extract Method
 
-
-
-
-
-
-## Rename Parameter / Move + Rename Class
-
-
-
-
-
-
 ## Rename Parameter / Pull Up Method
-
-
-
-
-
 
 ## Rename Parameter / Push Down Method
 
 
 
-
-
-
-## Rename Parameter / Move + Rename Field
-
-
-
-
-
-
-## Rename Parameter / Pull Up Field
-
-
-
-
-
-
-## Rename Parameter / Push Down Field
-
-
-
-
-
-
-## Rename Parameter / Rename Package
-
-
-
-
-
-
-## Rename Parameter / Rename Parameter 
-
-
-
+# Simplification Logic for Unsupported Refactorings for Method Level Completeness
 
 ## Reorder Parameters
 
-
-
-
+## Change Parameter Type
 
 ## Add Parameter
 
-
-
-
-
 ## Remove Parameter
+
