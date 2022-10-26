@@ -208,6 +208,28 @@
 
 # Pull Up Method / Move + Rename Method
 
+## Conflict Logic
+
+**Naming Conflict**
+
+* If the original method involved in the pull up method refactoring is moved to a separate location or renamed (C1.m1 pulled up to C2.m1 & C1.m1 -> C3.m3).
+
+* If a pull up method refactoring results in the same method signature as a move + rename method refactoring (C1.m1 pulled up to C2.m1 & C3.m2 -> C2.m1).
+
+**Accidental Overload Conflict**
+
+* If a pull up method refactoring and move + rename method refactoring result in two methods in the same class with the same name but different signatures.
+
+**Accidental Override Conflict** 
+
+* If a pull up method refactoring and move + rename method refactoring occur in two classes in an inheritance relationship and result in an override relationship that did not previously exist.
+
+## Simplification Logic
+
+* If the pull up method refactoring happens before the rename + move method refactoring, update the pulled up method so it can be found in future checks and update the rename + move method refactoring's original signature so it can be found in conflict checks (C1.m1 pulled up to C2.m1 and C2.m1 -> C3.m2, then C1.m1 pulled up to C3.m2 and C1.m1 -> C3.m2).
+
+* If the rename + move method refactoring happens before the pull up method refactoring, update the rename + move method refactoring's refactored method to the pulled up method's signature so it can be found in future checks and update the pull up method's original method location so it can be found in conflict checks (C1.m1 -> C2.m2 & C2.m2 pulled up to C3.m2, then C1.m1 -> C3.m2 and C1.m1 -> C1.m1 -> C3.m2). 
+
 # Pull Up Method / Extract Method
 
 # Pull Up Method / Inline Method
