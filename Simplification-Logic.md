@@ -176,44 +176,73 @@
 
 **Combination**
 
+* If the package is renamed before the move + rename method refactoring, update the original method's package.
+
+* If the package is renamed after the move + rename method refactoring, update the refactored method's package.
+
 ## Rename Package / Extract Method
 
-
 **Combination**
+
+* If the package is renamed before the extract method refactoring, update the source method's package.
+
+* If the package is renamed after the extract method refactoring, update the extracted method's package.
 
 ## Rename Package / Inline Method
 
-
 **Combination**
+
+* If the package is renamed before the inline method refactoring, update the inlined method's package.
+
+* If the package is renamed after the inline method refactoring, update the destination method's package.
 
 ## Rename Package / Push Down Method
 
-
 **Combination**
+
+* If the package is renamed before the push down method refactoring, update the original method's package.
+
+* If the package is renamed after the push down method refactoring, update the destination's package.
 
 ## Rename Package / Pull Up Method
 
 **Combination**
 
+* If the package is renamed before the pull up method refactoring, update the original method's package.
+
+* If the package is renamed after the pull up method refactoring, update the destination's package.
+
 ## Rename Package / Move + Rename Class
 
-
 **Combination**
+
+* If the package is renamed before the move + rename class refactoring, update the original class's package.
+
+* If the package is renamed after the move + rename class refactoring, update the refactored class's package.
 
 ## Rename Package / Move + Rename Field
 
-
 **Combination**
+
+* If the package is renamed before the move + rename field refactoring, update the original field's package.
+
+* If the package is renamed after the move + rename field refactoring, update the refactored field's package.
 
 ## Rename Package / Pull Up Field
 
-
 **Combination**
+
+* If the package is renamed before the pull up field refactoring, update the original field's package.
+
+* If the package is renamed after the pull up field refactoring, update the destination's package.
 
 ## Rename Package / Push Down Field
 
-
 **Combination**
+
+* If the package is renamed before the push down field refactoring, update the original field's package.
+
+* If the package is renamed after the push down field refactoring, update the destination's package.
 
 ## Rename Parameter / Move + Rename Method
 
