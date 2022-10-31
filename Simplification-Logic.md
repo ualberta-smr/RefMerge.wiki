@@ -121,8 +121,6 @@
 
 ## Rename Package / Rename Package
 
-## Conflict Logic
-
 **Transitivity**
 
 * If the same package is renamed, then renamed again (p1 -> p2 & p2 -> p3, then p1 -> p3).
