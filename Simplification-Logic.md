@@ -296,11 +296,44 @@
 
 # Simplification Logic for Unsupported Refactorings for Method Level Completeness
 
-## Reorder Parameters
+## Reorder Parameter / Move + Rename Method
 
-## Change Parameter Type
+## Reorder Parameter / Extract Method
 
-## Add Parameter
+## Reorder Parameter / Inline Method
 
-## Remove Parameter
+## Reorder Parameter / Pull Up Method
+
+## Reorder Parameter / Push Down Method
+
+## Change Parameter Type / Move + Rename Method
+
+## Change Parameter Type / Extract Method
+
+## Change Parameter Type / Inline Method
+
+## Change Parameter Type / Pull Up Method
+
+## Change Parameter Type / Push Down Method
+
+## Add Parameter / Move + Rename Method
+
+## Add Parameter / Extract Method
+
+## Add Parameter / Inline Method
+
+## Add Parameter / Pull Up Method
+
+## Add Parameter / Push Down Method
+
+## Remove Parameter / Move + Rename Method
+
+## Remove Parameter / Extract Method
+
+## Remove Parameter / Inline Method
+
+## Remove Parameter / Pull Up Method
+
+## Remove Parameter / Push Down Method
+
 
