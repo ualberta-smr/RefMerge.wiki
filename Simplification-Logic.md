@@ -298,42 +298,162 @@
 
 ## Reorder Parameter / Move + Rename Method
 
+**Combination**
+
+* If the method was refactored before the reorder parameter refactoring, update the destination method's parameter order. 
+
+* If the method was refactored after the reorder parameter refactoring, update the original method's parameter order.
+
 ## Reorder Parameter / Extract Method
+
+**Combination**
+
+* If the method was extracted before the reorder parameter refactoring, update the destination method's parameter order. 
+
+* If the method was extracted after the reorder parameter refactoring, update the original method's parameter order.
 
 ## Reorder Parameter / Inline Method
 
+**Combination**
+
+* If the method was inlined before the reorder parameter refactoring, update the destination method's parameter order. 
+
+* If the method was inlined after the reorder parameter refactoring, update the original method's parameter order.
+
 ## Reorder Parameter / Pull Up Method
+
+**Combination**
+
+* If the method was pulled up before the reorder parameter refactoring, update the destination method's parameter order. 
+
+* If the method was pulled up after the reorder parameter refactoring, update the original method's parameter order.
 
 ## Reorder Parameter / Push Down Method
 
+**Combination**
+
+* If the method was pushed down before the reorder parameter refactoring, update the destination method's parameter order. 
+
+* If the method was pushed down after the reorder parameter refactoring, update the original method's parameter order.
+
 ## Change Parameter Type / Move + Rename Method
+
+**Combination**
+
+* If the method was refactored before the change parameter type refactoring, update the destination method's parameter's type. 
+
+* If the method was refactored after the change parameter type refactoring, update the original method's parameter's type.
 
 ## Change Parameter Type / Extract Method
 
+**Combination**
+
+* If the method was extracted before the change parameter type refactoring, update the destination method's parameter's type. 
+
+* If the method was extracted after the change parameter type refactoring, update the original method's parameter's type.
+
 ## Change Parameter Type / Inline Method
+
+**Combination**
+
+* If the method was inlined before the change parameter type refactoring, update the destination method's parameter's type. 
+
+* If the method was inlined after the change parameter type refactoring, update the original method's parameter's type.
 
 ## Change Parameter Type / Pull Up Method
 
+**Combination**
+
+* If the method was pulled up before the change parameter type refactoring, update the destination method's parameter's type. 
+
+* If the method was pulled up after the change parameter type refactoring, update the original method's parameter's type.
+
+
 ## Change Parameter Type / Push Down Method
+
+**Combination**
+
+* If the method was pushed down before the change parameter type refactoring, update the destination method's parameter's type. 
+
+* If the method was pushed down after the change parameter type refactoring, update the original method's parameter's type.
 
 ## Add Parameter / Move + Rename Method
 
+**Combination**
+
+* If the method was refactored before the add parameter refactoring, update the destination method's signature with the new parameter. 
+
+* If the method was refactored after the add parameter refactoring, remove the parameter from the original method's signature.
+
 ## Add Parameter / Extract Method
+
+**Combination**
+
+* If the method was extracted before the add parameter refactoring, update the destination method's signature with the new parameter. 
+
+* If the method was extracted after the add parameter refactoring, remove the parameter from the original method's signature.
 
 ## Add Parameter / Inline Method
 
+**Combination**
+
+* If the method was inlined before the add parameter refactoring, update the destination method's signature with the new parameter. 
+
+* If the method was inlined after the add parameter refactoring, remove the parameter from the original method's signature.
+
 ## Add Parameter / Pull Up Method
+
+**Combination**
+
+* If the method was pulled up before the add parameter refactoring, update the destination method's signature with the new parameter. 
+
+* If the method was pulled up after the add parameter refactoring, remove the parameter from the original method's signature.
 
 ## Add Parameter / Push Down Method
 
+**Combination**
+
+* If the method was pushed down before the add parameter refactoring, update the destination method's signature with the new parameter. 
+
+* If the method was pushed down after the add parameter refactoring, remove the parameter from the original method's signature.
+
 ## Remove Parameter / Move + Rename Method
+
+**Combination**
+
+* If the method was refactored before the remove parameter refactoring, remove the parameter from the destination method's signature. 
+
+* If the method was refactored after the remove parameter refactoring, update the original method's signature by adding the old parameter.
 
 ## Remove Parameter / Extract Method
 
+**Combination**
+
+* If the method was extracted before the remove parameter refactoring, remove the parameter from the destination method's signature. 
+
+* If the method was extracted after the remove parameter refactoring, update the original method's signature by adding the old parameter.
+
 ## Remove Parameter / Inline Method
+
+**Combination**
+
+* If the method was inlined before the remove parameter refactoring, remove the parameter from the destination method's signature. 
+
+* If the method was inlined after the remove parameter refactoring, update the original method's signature by adding the old parameter.
 
 ## Remove Parameter / Pull Up Method
 
+**Combination**
+
+* If the method was pulled up before the remove parameter refactoring, remove the parameter from the destination method's signature. 
+
+* If the method was pulled up after the remove parameter refactoring, update the original method's signature by adding the old parameter.
+
 ## Remove Parameter / Push Down Method
 
+**Combination**
+
+* If the method was pushed down before the remove parameter refactoring, remove the parameter from the destination method's signature. 
+
+* If the method was pushed down after the remove parameter refactoring, update the original method's signature by adding the old parameter.
 
