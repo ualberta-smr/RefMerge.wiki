@@ -89,19 +89,46 @@
 
 ## Pull Up Method / Extract Method
 
+**Combination**
+
+* If the method is pulled up before the extract method refactoring happens, update the original location of the extract method refactoring's source method since extract method is inverted first.
+
 ## Pull Up Method / Inline Method
+
+* N/A 
 
 ## Pull Up Method / Move + Rename Class
 
+* If the pull up method refactoring happens after the class refactoring, update the corresponding method's location (C1 -> C2 & C3.m1 pulled up to C4.m2 & C2 = C3, then C1.m1 -> C4.m2).
+
+* If the pull up method refactoring happens before the class refactoring, update the corresonding method's location (C1.m1 pulled up to C2.m2 & C3 -> C4 & C2 = C3, then C1.m1 pulled up to C4.m2).
+
 ## Push Down Method / Move + Rename Method
+
+* If the push down method refactoring happens before the rename + move method refactoring, update the pushed down method so it can be found in future checks and update the rename + move method refactoring's original signature so it can be found in conflict checks (C1.m1 pushed down to C2.m1 and C2.m1 -> C3.m2, then C1.m1 pushed down to C3.m2 and C1.m1 -> C3.m2).
+
+* If the rename + move method refactoring happens before the pull up method refactoring, update the rename + move method refactoring's refactored method to the pushed down method's signature so it can be found in future checks and update the push down method's original method location so it can be found in conflict checks (C1.m1 -> C2.m2 & C2.m2 pushed down to C3.m2, then C1.m1 -> C3.m2 and C1.m1 -> C1.m1 pushed down to C3.m2). 
 
 ## Push Down Method / Extract Method
 
+**Combination**
+
+* If the method is pulled up before the extract method refactoring happens, update the original location of the extract method refactoring's source method since extract method is inverted first.
+
+
 ## Push Down Method / Inline Method
+
+* N/A 
 
 ## Push Down Method / Move + Rename Class
 
+* If the push down method refactoring happens after the class refactoring, update the corresponding method's location (C1 -> C2 & C3.m1 pulled up to C4.m2 & C2 = C3, then C1.m1 -> C4.m2).
+
+* If the push down method refactoring happens before the class refactoring, update the corresponding method's location (C1.m1 pulled up to C2.m2 & C3 -> C4 & C2 = C3, then C1.m1 pulled up to C4.m2).
+
 ## Push Down Method / Pull Up Method
+
+* N/A
 
 ## Pull Up Field / Move + Rename Field
 
@@ -113,11 +140,31 @@
 
 ## Pull Up Field / Move + Rename Class
 
+**Combination**
+
+* If the pull up field refactoring happens after the class refactoring, update the corresponding field's location for conflict detection (C1 -> C2 & C3.f1 -> C4.f2 & C2 = C3, then C1 -> C2 & C1.f1 -> C4.f2).
+
+* If the pull up field refactoring happens before the class refactoring, update the corresponding field's location so it can be found in future simplification (C1.f1 -> C2.f2 & C3 -> C4 & C2 = C3, then C1.f1 -> C4.f2 & C3 -> C4).
+
 ## Push Down Field / Move + Rename Field
+
+**Combination**
+
+* If the push down field refactoring happens before the rename + move field refactoring, update the pushed down field so it can be found in future checks and update the rename + move field refactoring's original signature so it can be found in conflict checks (C1.f1 pushed down to C2.f1 and C2.f1 -> C3.f2, then C1.f1 pulled up to C3.f2 and C1.f1 -> C3.f2).
+
+* If the rename + move field refactoring happens before the pushed down field refactoring, update the rename + move field refactoring's refactored field to the pushed down field's signature so it can be found in future checks and update the push down field's original field location so it can be found in conflict checks (C1.f1 -> C2.f2 & C2.f2 pushed down to C3.f2, then C1.f1 -> C3.f2 and C1.f1 -> C1.f1 -> C3.f2). 
 
 ## Push Down Field / Move + Rename Class
 
+**Combination**
+
+* If the push down field refactoring happens after the class refactoring, update the corresponding field's location for conflict detection (C1 -> C2 & C3.f1 pushed down to C4.f2 & C2 = C3, then C1 -> C2 & C1.f1 pushed down to C4.f2).
+
+* If the push down field refactoring happens before the class refactoring, update the corresponding field's location so it can be found in future simplification (C1.f1 pushed down to C2.f2 & C3 -> C4 & C2 = C3, then C1.f1 pushed down to C4.f2 & C3 -> C4).
+
 ## Push Down Field / Pull Up Field
+
+* N/A
 
 ## Rename Package / Rename Package
 
