@@ -246,17 +246,53 @@
 
 ## Rename Parameter / Move + Rename Method
 
+**Combination**
 
+* If the method is refactored before the rename parameter refactoring, update the destination method for future simplification checks and update the original parameter's location (C1.m1.p1 -> C2.m2.p1 & C3.m2.p1 -> C4.m2.p2 & C2 = C3, then C1.m1.p1 -> C2.m2.p2 & C1.m1.p1 -> C4.m2.p2).
+
+* If the method is refactored after the rename parameter refactoring, update the original method for conflict checks and update the destination parameter for future simplification checks.
 
 ## Rename Parameter / Inline Method
 
+**Combination** 
+
+* If the inline method happens before the parameter refactoring and the parameter refactoring is performed on the target method, then  update the original parameter's location and update the target method signature.
+
+* If the inline method happens before the parameter refactoring and the parameter refactoring is performed on the source method, then update the original parameter's location and update the source method signature.
+
+* If the inline method happens after the parameter refactoring, then the parameter refactoring is performed on the target method and we need to update the target method's method signature and update the original parameter's signature.
+
 ## Rename Parameter / Extract Method
+
+**Combination**
+
+* If the extract method happens before the parameter refactoring and the parameter refactoring is performed on the source method, then update the original parameter's location and update the source method signature.
+
+* If the extract method happens after the parameter refactoring and the parameter refactoring is performed on the extracted method, then update the original parameter's location and update the extract method signature.
+
+* If the extract method happens after the parameter refactoring and the parameter refactoring is performed on the source method, then update the destination parameter's location and update the original source method signature.
 
 ## Rename Parameter / Pull Up Method
 
+**Combination**
+
+* If the rename parameter refactoring happens after the pull up method refactoring, then update the original parameter's location and update the pull up method's refactored method.
+
+* If the rename parameter refactoring happens before the pull up method refactoring, then update the refactored parameter's location and update the original method's parameter.
+
 ## Rename Parameter / Push Down Method
 
+**Combination**
 
+* If the rename parameter refactoring happens after the push down method refactoring, then update the original parameter's location and update the push down method's refactored method.
+
+* If the rename parameter refactoring happens before the push down method refactoring, then update the refactored parameter's location and update the original method's parameter.
+
+## Rename Parameter / Rename Parameter
+
+**Transitivity** 
+
+* If two rename parameter refactorings are performed on the same parameter, combine the two rename parameter refactorings (C1.m1.p1 -> C2.m2.p2 & C3.m3.p3 -> C4.m4.p4 & equalSignature(m2, m3) & equalParameter(p2, p3), then C1.m1.p1 -> C4.m4.p4).
 
 # Simplification Logic for Unsupported Refactorings for Method Level Completeness
 
