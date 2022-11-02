@@ -101,7 +101,7 @@
 
 ## Inline Method/Extract Method
 
-* N/A
+* No interaction. 
 
 ## Inline Method/Inline Method
 
@@ -127,7 +127,7 @@
 
 # Rename + Move Field/Rename + Move Class
 
-* N/A
+* No interaction. 
 
 ## Pull Up Method / Move + Rename Method
 
@@ -169,7 +169,7 @@
 
 ## Pull Up Method / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Push Down Method / Move + Rename Method
 
@@ -211,7 +211,7 @@
 
 ## Push Down Method / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Push Down Method / Pull Up Method
 
@@ -236,15 +236,15 @@
 
 ## Pull Up Field / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Push Down Field / Move + Rename Field
 
-* N/A
+* No interaction. 
 
 ## Push Down Field / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Push Down Field / Pull Up Field
 
@@ -264,79 +264,79 @@
 
 ## Rename Package / Move + Rename Method
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Extract Method
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Inline Method
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Push Down Method
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Pull Up Method
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Move + Rename Field
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Pull Up Field
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Push Down Field
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Move + Rename Method
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Inline Method
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Extract Method
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Move + Rename Class
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Pull Up Method
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Push Down Method
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Move + Rename Field
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Pull Up Field
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Push Down Field
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Rename Package
 
-* N/A
+* No interaction. 
 
 ## Rename Parameter / Rename Parameter 
 
