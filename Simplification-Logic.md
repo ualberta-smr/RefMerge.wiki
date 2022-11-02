@@ -40,7 +40,7 @@
 
 ## Extract Method/Extract Method
 
-* N/A
+* No interaction. 
 
 ## Inline Method/Move + Rename Method
 
@@ -58,11 +58,11 @@
 
 ## Inline Method/Extract Method
 
-* N/A
+* No interaction. 
 
 ## Inline Method/Inline Method
 
-* N/A
+* No interaction. 
 
 ## Move + Rename Field/Move + Rename Field
 
@@ -95,7 +95,7 @@
 
 ## Pull Up Method / Inline Method
 
-* N/A 
+* No interaction. 
 
 ## Pull Up Method / Move + Rename Class
 
@@ -118,7 +118,7 @@
 
 ## Push Down Method / Inline Method
 
-* N/A 
+* No interaction. 
 
 ## Push Down Method / Move + Rename Class
 
@@ -128,7 +128,7 @@
 
 ## Push Down Method / Pull Up Method
 
-* N/A
+* No interaction. 
 
 ## Pull Up Field / Move + Rename Field
 
@@ -164,7 +164,7 @@
 
 ## Push Down Field / Pull Up Field
 
-* N/A
+* No interaction. 
 
 ## Rename Package / Rename Package
 
